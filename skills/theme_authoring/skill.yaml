@@ -1,0 +1,5 @@
+name: "theme_authoring"
+title: "Theme Authoring (Presentation Kit)"
+description: "Generate per-format presentation themes (Marp CSS, Beamer .sty, Slidev directory theme, pptx master) from a single brand.yaml — colors, fonts, logo, footer, layout variants kept in sync as the brand evolves. Use this skill whenever the user wants to create a brand identity for slides, port a theme to another format, build an institutional/corporate theme, generate a Beamer + Marp + Slidev + pptx set from one source, mentions \"brand spec\", \"brand identity\", \"theme generator\", \"cross-format theme\", \"make my marp theme work in Beamer too\", \"I want our company colors in slides\", or asks to standar"
+category: "Documents"
+include_in_prompt: true
