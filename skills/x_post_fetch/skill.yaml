@@ -1,0 +1,5 @@
+name: "x_post_fetch"
+title: "X Post Fetch"
+description: "Read X/Twitter posts, full threads and long-form articles without a browser or login, via the muse-tan x_thread helper (public syndication endpoints)."
+category: "Social and web"
+include_in_prompt: true

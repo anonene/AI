@@ -1,0 +1,5 @@
+name: "variant"
+title: "Variant"
+description: "Build multiple variants of a component and help iterate and pick one."
+category: "Design"
+include_in_prompt: true
