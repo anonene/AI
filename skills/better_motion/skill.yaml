@@ -1,0 +1,5 @@
+name: "better_motion"
+title: "Better Motion"
+description: "Decide what should animate and build it with exact duration, easing, scale and distance values."
+category: "Design"
+include_in_prompt: true

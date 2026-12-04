@@ -1,0 +1,5 @@
+name: "anatomy_reveal"
+title: "Anatomy Reveal"
+description: "Build a stylized isometric anatomy figure of a physical object from a photo or name, with an interactive dissection page and an exploded-view reveal film. Stylized rebuild only, never a substitute for the user's real CAD model."
+category: "Creative and media"
+include_in_prompt: true

@@ -1,0 +1,5 @@
+name: "beamer"
+title: "Beamer (Presentation Kit)"
+description: "Author LaTeX Beamer presentation decks (academic, thesis-defense, conference talks), convert existing Markdown drafts or thesis chapters into Beamer, compile to PDF via latexmk, and create or customize Beamer themes. Use this skill whenever the user wants Beamer slides, mentions Beamer or LaTeX slides, asks for a thesis-defense deck, says \"compile this .tex deck\", \"render the slides to PDF\", \"make Beamer slides about X\", \"convert my chapter into a defense deck\", \"apply a custom Beamer theme\", or opens a .tex file containing `\documentclass{beamer}`. Trigger eagerly even when the user only says"
+category: "Documents"
+include_in_prompt: true

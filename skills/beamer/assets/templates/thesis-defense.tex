@@ -1,0 +1,193 @@
+% Beamer thesis-defense template — bachelor/master defense skeleton.
+% Replace REPLACE-* figure paths and <PLACEHOLDER> tokens with real content.
+% Compile: latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+\documentclass[aspectratio=169,12pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\usetheme{Minimal}                             % requires beamerthemeMinimal.sty on TEXINPUTS
+\setbeamertemplate{navigation symbols}{}
+
+\title[<SHORT TITLE>]{<FULL THESIS TITLE>}
+\subtitle{<SUBTITLE: one line describing scope or contribution>}
+\author[<SHORT-NAME>]{<NAME>}
+\institute[<SHORT-INSTITUTE>]{<DEPARTMENT>\\<INSTITUTE>\\\textit{Supervisor: <SUPERVISOR>}}
+\date{\today}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Why this thesis}
+  \begin{itemize}
+    \item <One-sentence problem statement>
+    \item <The two paradigms / camps / approaches in tension>
+    \item <The gap your thesis closes --- the assumed-but-unverified, or the missing>
+  \end{itemize}
+  \note{90s. Set the stakes; do not over-explain context.}
+\end{frame}
+
+\begin{frame}{Research questions}
+  \begin{itemize}
+    \item \textbf{RQ1 --- <DIMENSION>:} <RQ1 in one sentence>
+    \item \textbf{RQ2 --- <DIMENSION>:} <RQ2 in one sentence>
+    \item \textbf{RQ3 --- <DIMENSION>:} <RQ3 in one sentence>
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Experimental setup}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \item <Hardware / platform>
+        \item <Comparator A> vs.\ <Comparator B>
+        \item <Workload / dataset / fault model>
+        \item <How the experiment is driven>
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.4\textwidth}
+      % \includegraphics[width=\textwidth]{figures/REPLACE-architecture}
+      \fbox{\rule{0pt}{4.5cm}\rule{\textwidth}{0pt}}
+      \begin{center}\footnotesize REPLACE-architecture\end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Methodology}
+  \begin{itemize}
+    \item Single independent variable: <variable>
+    \item Clean-state reset between every run
+    \item <N> runs per condition at each <factor level>
+    \item Timing chain: $T_0$ $\to$ $T_1$ $\to$ $T_n$
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{RQ1: <DIMENSION>}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item <Comparator A>: <number> <unit>
+        \item <Comparator B>: <number> <unit>
+      \end{itemize}
+      \begin{alertblock}{Direction}
+        Direction of difference and magnitude in one sentence.
+      \end{alertblock}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      % \includegraphics[width=\textwidth]{figures/REPLACE-rq1}
+      \fbox{\rule{0pt}{4.5cm}\rule{\textwidth}{0pt}}
+      \begin{center}\footnotesize REPLACE-rq1\end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{RQ2: <DIMENSION>}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item <Comparator A> median: <number> <unit>
+        \item <Comparator B> median: <number> <unit>
+        \item Statistical test result in one line
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      % \includegraphics[width=\textwidth]{figures/REPLACE-rq2}
+      \fbox{\rule{0pt}{4.5cm}\rule{\textwidth}{0pt}}
+      \begin{center}\footnotesize REPLACE-rq2\end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{RQ3: <DIMENSION>}
+  \begin{itemize}
+    \item <Sub-metric 1>: <one-line finding>
+    \item <Sub-metric 2>: <one-line finding>
+    \item <Sub-metric 3>: <one-line finding>
+    \item \textbf{<Comparator A> vs.\ <Comparator B>, one chart}
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Discussion}
+  \begin{itemize}
+    \item Where <Comparator A> wins, where <Comparator B> wins
+    \item Threats to validity (<scale>, <hardware homogeneity>, <fault model>)
+    \item Practical implication: which mode for which workload profile
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conclusion}
+  \begin{itemize}
+    \item RQ1 answer in one sentence
+    \item RQ2 answer in one sentence
+    \item RQ3 answer in one sentence
+    \item \textbf{Contribution:} <reproducible artifact / new insight / measurement framework>
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Future work}
+  \begin{itemize}
+    \item <Direction 1 --- larger scale>
+    \item <Direction 2 --- realistic workloads>
+    \item <Direction 3 --- additional comparator>
+    \item <Direction 4 --- different layer of the stack>
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain]{Thank you}
+  \vfill
+  \centering
+  \Large Questions and discussion\\[1em]
+  \normalsize
+  <EMAIL>\\
+  <REPO-OR-PROJECT-URL>
+  \vfill
+\end{frame}
+
+% ─── Backup section ─────────────────────────────────────────────────────────
+\appendix
+
+\section*{Backup}
+
+\begin{frame}[plain]{Backup slides}
+  \vfill
+  \centering
+  \Large For Q\&A --- methodology details, additional metrics, ablations
+  \vfill
+\end{frame}
+
+\begin{frame}{Backup: <COMPONENT-A>}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \begin{itemize}
+        \item <Pipeline step 1>
+        \item <Pipeline step 2>
+        \item <Pipeline step 3>
+      \end{itemize}
+      <Why this design choice over the alternative>
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      % \includegraphics[width=\textwidth]{figures/REPLACE-backup-1}
+      \fbox{\rule{0pt}{4.5cm}\rule{\textwidth}{0pt}}
+      \begin{center}\footnotesize REPLACE-backup-1\end{center}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Backup: <COMPONENT-B>}
+  \begin{itemize}
+    \item <Key configuration detail 1>
+    \item <Key configuration detail 2>
+    \item <Notable metric: <number> <unit>>
+  \end{itemize}
+\end{frame}
+
+\end{document}

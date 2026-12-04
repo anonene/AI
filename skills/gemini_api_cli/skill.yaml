@@ -1,0 +1,5 @@
+name: "gemini_api_cli"
+title: "Gemini API CLI"
+description: "Call Gemini through Google's official gemini-api CLI as an external helper for long files, transcription, research drafts and second opinions, within the user's free tier."
+category: "Work and knowledge"
+include_in_prompt: true

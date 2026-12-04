@@ -1,0 +1,5 @@
+name: "better_typography"
+title: "Better Typography"
+description: "Set and review how text renders: type scale, spacing, font features, wrapping and truncation."
+category: "Design"
+include_in_prompt: true

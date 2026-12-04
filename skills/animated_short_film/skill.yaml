@@ -1,0 +1,5 @@
+name: "animated_short_film"
+title: "Animated Short Film"
+description: "Make an animated short film end-to-end on Muse: intake, character sheets, story bible, keyframes, per-scene prompts, video generation, voice-over and ffmpeg assembly, with user approval at each checkpoint."
+category: "Creative and media"
+include_in_prompt: true

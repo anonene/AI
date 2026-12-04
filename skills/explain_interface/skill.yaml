@@ -1,0 +1,5 @@
+name: "explain_interface"
+title: "Explain Interface"
+description: "Explain how a website, visual effect or animation was built, from a live URL or a screenshot."
+category: "Design"
+include_in_prompt: true

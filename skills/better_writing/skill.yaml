@@ -1,0 +1,5 @@
+name: "better_writing"
+title: "Better Writing (UI copy)"
+description: "Write and review interface copy: labels, errors, empty states and confirmations."
+category: "Design"
+include_in_prompt: true

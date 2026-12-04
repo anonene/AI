@@ -1,0 +1,5 @@
+name: "asciinema"
+title: "Asciinema (Presentation Kit)"
+description: "Record terminal demos as .cast files, write timestamped narration scripts, and embed the result into Marp/Slidev/reveal.js as a live player or into Beamer/pptx as an animated GIF or SVG via agg. Use this skill whenever the user wants to capture a CLI demo, asks to \"record my terminal\", \"make a screencast\", \"embed a terminal recording in slides\", \"narrate a demo\", mentions asciinema, agg, svg-term, or wants a reproducible CLI walkthrough for a talk. Trigger even when the user only says \"I want to show this command in my slides\" — terminal demos are this skill's territory regardless of the consu"
+category: "Documents"
+include_in_prompt: true

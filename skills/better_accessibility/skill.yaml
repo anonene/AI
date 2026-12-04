@@ -1,0 +1,5 @@
+name: "better_accessibility"
+title: "Better Accessibility"
+description: "Review and fix keyboard and focus behavior, ARIA, accessible names, forms and screen-reader announcements in web interfaces."
+category: "Design"
+include_in_prompt: true

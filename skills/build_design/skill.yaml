@@ -1,0 +1,5 @@
+name: "build_design"
+title: "Build Design"
+description: "Build UI from a Figma file or design image so it matches the design, using the project's existing components."
+category: "Design"
+include_in_prompt: true

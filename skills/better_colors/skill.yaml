@@ -1,0 +1,5 @@
+name: "better_colors"
+title: "Better Colors"
+description: "Build and check color systems: palettes, semantic tokens and format conversion for web interfaces."
+category: "Design"
+include_in_prompt: true

@@ -1,0 +1,5 @@
+name: "better_ui"
+title: "Better UI"
+description: "Polish Muse spaces and web interfaces with exact design values: nested border-radius rules, shadow and border roles, press feedback, staggered entrances, icon stroke weights and touch-safe hover states. Apply by default when building or restyling spaces and web UIs for the user."
+category: "Design"
+include_in_prompt: true

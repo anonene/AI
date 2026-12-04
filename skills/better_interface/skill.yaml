@@ -1,0 +1,5 @@
+name: "better_interface"
+title: "Better Interface"
+description: "Review a screen, flow or whole interface across accessibility, layout, writing, typography and color."
+category: "Design"
+include_in_prompt: true

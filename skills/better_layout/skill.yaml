@@ -1,0 +1,5 @@
+name: "better_layout"
+title: "Better Layout"
+description: "Set grouping, alignment, reading order and responsive structure for web interfaces."
+category: "Design"
+include_in_prompt: true

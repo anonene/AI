@@ -1,0 +1,5 @@
+name: "china_rail_12306_watch"
+title: "12306 Train Watch"
+description: "Check 12306 train times, prices and remaining tickets, and watch a waitlist order's progress, with booking and payment left to the user."
+category: "Travel and local plans"
+include_in_prompt: true
