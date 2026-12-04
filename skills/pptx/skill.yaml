@@ -1,0 +1,5 @@
+name: "pptx"
+title: "PPTX (Anthropic official)"
+description: "Anthropic's official PPTX skill: create, edit and read PowerPoint decks with pptxgenjs or python-pptx, following its design rules (no accent lines/stripes, sandwich dark-light structure, topic-specific palettes, typography scale), plus bundled QA scripts: slide text extraction, thumbnails, and OOXML validation. Use for every PPT task."
+category: "Documents"
+include_in_prompt: true

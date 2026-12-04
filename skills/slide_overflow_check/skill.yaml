@@ -1,0 +1,5 @@
+name: "slide_overflow_check"
+title: "Slide Overflow Check (Presentation Kit)"
+description: "Detect text that collides with the footer band or runs off the page in a rendered slide PDF. Format-agnostic post-render verification that works on output from Marp, Beamer, Slidev, or any other slide tool that produces a PDF. Use this skill whenever the user mentions \"check overflow\", \"verify slides\", \"did the slide get clipped\", \"slides cut off\", \"content cropped\", \"collides with footer\", \"after rendering\", or asks to validate a deck before sending/presenting it. Also trigger automatically as the closing step of any of the marp / beamer / slidev / pptx render workflows in the presentation-ki"
+category: "Documents"
+include_in_prompt: true

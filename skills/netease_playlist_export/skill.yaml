@@ -1,0 +1,5 @@
+name: "netease_playlist_export"
+title: "NetEase Playlist Export"
+description: "Turn a NetEase Cloud Music playlist link, page or screenshots into a clean ordered song list the user can rebuild on another service."
+category: "Music and audio"
+include_in_prompt: true

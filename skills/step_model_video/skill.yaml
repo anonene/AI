@@ -1,0 +1,5 @@
+name: "step_model_video"
+title: "STEP Model Video"
+description: "Turn the user's STEP or other CAD models into competition presentation videos (turntable, exploded view, sections) with the verified OCP + Blender + ffmpeg pipeline."
+category: "Engineering"
+include_in_prompt: true

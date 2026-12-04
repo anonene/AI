@@ -1,0 +1,5 @@
+name: "interface_review"
+title: "Interface Review"
+description: "Review a change or page for interface problems it introduced or missed."
+category: "Design"
+include_in_prompt: true

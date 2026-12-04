@@ -1,0 +1,5 @@
+name: "slidev"
+title: "Slidev (Presentation Kit)"
+description: "Author Vue/Markdown presentation decks with Slidev — interactive code blocks with twoslash, built-in layouts, custom Vue components, theme packages, and PDF/PPTX/SPA export. Use this skill whenever the user wants a Slidev deck, mentions Slidev, asks for \"developer-focused slides\", \"Vue presentation\", \"interactive code in slides\", \"slides with live demos\", needs to embed asciinema casts or Mermaid diagrams that Marp/Beamer can't render natively, or wants a deck with hot-reload dev experience. Trigger eagerly when the user says \"sprint review\", \"tech talk\", or \"engineering demo\" — Slidev is the "
+category: "Documents"
+include_in_prompt: true

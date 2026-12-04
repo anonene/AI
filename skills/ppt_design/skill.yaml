@@ -1,0 +1,5 @@
+name: "ppt_design"
+title: "PPT Design (Awesome PPT Skill)"
+description: "Use this skill when planning, structuring, or reviewing any slide deck or presentation — before and after building .pptx files. Covers turning raw material into a storyline (SCQA / pyramid principle), writing assertion-style slide titles, budgeting slide counts per scenario (weekly reports, tech talks, pitch decks, project reviews, course lectures), choosing charts that match the message, designing with a spacing/typography/contrast system (including CJK decks), and running a reviewer-style QA pass. Trigger whenever the user mentions PPT, slides, deck, 汇报, 幻灯片, 路演, 答辩, or asks to make a presen"
+category: "Documents"
+include_in_prompt: true

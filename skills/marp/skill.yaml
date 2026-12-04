@@ -1,0 +1,5 @@
+name: "marp"
+title: "Marp (Presentation Kit)"
+description: "Author Marp/Marpit presentation decks (Markdown-driven slides), convert existing Obsidian notes into decks, export to PDF/PPTX/HTML/PNG via marp-cli, and create or customize Marp themes. Use this skill whenever the user wants to make slides, build a presentation, prepare a talk or supervisor meeting, draft a thesis defense, prepare a sprint review or tech talk, turn a note into a deck, render or export a deck, apply or update a theme, or mentions Marp, Marpit, marp-cli, \"deck\", or the Obsidian Marp Slides plugin. Trigger even when the user says things like \"make me slides about X\", \"presentati"
+category: "Documents"
+include_in_prompt: true

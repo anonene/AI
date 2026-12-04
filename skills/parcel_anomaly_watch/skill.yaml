@@ -1,0 +1,5 @@
+name: "parcel_anomaly_watch"
+title: "Parcel Anomaly Watch"
+description: "Watch parcels by tracking number and report only stuck, failed or returned shipments, staying silent on normal movement."
+category: "Shopping"
+include_in_prompt: true
