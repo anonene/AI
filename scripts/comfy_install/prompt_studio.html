@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wan 提示词工坊 · 离线版</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; background: #14161a; color: #e8eaed; padding: 18px; }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; }
+  h1 .tag { font-size: 12px; color: #9aa0a6; font-weight: 400; margin-left: 8px; }
+  .tabs { display: flex; gap: 8px; margin: 16px 0; }
+  .tab { flex: 1; padding: 12px; text-align: center; background: #1f2228; border: 1px solid #33373f; border-radius: 10px; cursor: pointer; font-size: 16px; }
+  .tab.active { background: #2b5cff; border-color: #2b5cff; color: #fff; }
+  .card { background: #1c1f24; border: 1px solid #2c3038; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .card h2 { font-size: 14px; color: #aab4ff; margin-bottom: 10px; }
+  label { display: block; font-size: 13px; color: #bdc1c6; margin: 10px 0 5px; }
+  label .hint { color: #80868b; font-size: 12px; }
+  input[type=text], textarea { width: 100%; background: #121317; border: 1px solid #33373f; border-radius: 8px; color: #e8eaed; padding: 9px 11px; font-size: 14px; font-family: inherit; }
+  textarea { min-height: 52px; resize: vertical; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { padding: 5px 11px; background: #26292f; border: 1px solid #3a3f47; border-radius: 999px; font-size: 13px; cursor: pointer; user-select: none; }
+  .chip:hover { border-color: #5f6368; }
+  .chip.on { background: #2b5cff; border-color: #2b5cff; color: #fff; }
+  .chip.warn { background: #7a4b12; border-color: #b06f1a; }
+  #out { width: 100%; min-height: 110px; background: #101216; border: 1px solid #2b5cff55; border-radius: 10px; padding: 12px; font-size: 15px; line-height: 1.7; white-space: pre-wrap; word-break: break-all; }
+  #neg { min-height: 64px; font-size: 13px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button { padding: 9px 16px; border-radius: 8px; border: 1px solid #3a3f47; background: #26292f; color: #e8eaed; font-size: 14px; cursor: pointer; font-family: inherit; }
+  button:hover { background: #31353d; }
+  button.primary { background: #2b5cff; border-color: #2b5cff; color: #fff; }
+  button.primary:hover { background: #1f4de0; }
+  .meta { font-size: 12px; color: #80868b; margin-top: 6px; }
+  .meta .bad { color: #f28b82; }
+  .meta .good { color: #81c995; }
+  .ex { font-size: 13px; color: #8ab4f8; cursor: pointer; padding: 6px 0; border-bottom: 1px dashed #33373f; }
+  .ex:hover { color: #aecbfa; }
+  .hist-item { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-bottom: 1px dashed #2c3038; font-size: 13px; }
+  .hist-item .t { flex: 1; color: #bdc1c6; word-break: break-all; }
+  .hist-item button { padding: 3px 10px; font-size: 12px; }
+  .tips { font-size: 13px; color: #9aa0a6; line-height: 1.9; }
+  .tips b { color: #bdc1c6; }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎬 Wan 提示词工坊<span class="tag">Wan 2.2 专用 · 完全离线 · 拼好复制到 ComfyUI 即可</span></h1>
+
+  <div class="tabs">
+    <div class="tab active" id="tabT2V" onclick="setMode('t2v')">文生视频</div>
+    <div class="tab" id="tabI2V" onclick="setMode('i2v')">图生视频</div>
+  </div>
+
+  <!-- 文生 -->
+  <div id="paneT2V">
+    <div class="card">
+      <h2>① 开头电影术语（选 0–4 个，选多了会互相打架）<span id="termCount" class="meta"></span></h2>
+      <label>景别</label><div class="chips" data-group="term"></div>
+      <label>光线</label><div class="chips" data-group="term"></div>
+      <label>时间 / 色调 / 构图</label><div class="chips" data-group="term"></div>
+    </div>
+    <div class="card">
+      <h2>② 画面内容（公式：主体 + 场景 + 动作）</h2>
+      <label>主体 <span class="hint">谁/什么，长什么样，穿什么</span></label>
+      <input type="text" id="t_subject" placeholder="例：一位二十岁左右的女孩，扎着麻花辫，穿碎花裙">
+      <label>场景 <span class="hint">在哪，周围有什么</span></label>
+      <input type="text" id="t_scene" placeholder="例：高草丛生的田野中，身后有两头毛发蓬松的小毛驴">
+      <label>动作 <span class="hint">写清过程、速度、幅度——视频最吃这一段</span></label>
+      <textarea id="t_action" placeholder="例：她双腿交叉坐着，双手轻轻抚弄身旁的野花，然后抬起头对着镜头微笑"></textarea>
+      <label>背景运动 <span class="hint">加一个，画面就不会像冻住的照片</span></label>
+      <div class="chips" data-group="bgmove"></div>
+    </div>
+  </div>
+
+  <!-- 图生 -->
+  <div id="paneI2V" class="hidden">
+    <div class="card">
+      <h2>① 图生公式：只写"接下来发生什么"（图里已有的静态内容不用复述）</h2>
+      <label>主体锚点 <span class="hint">可选，简单点名图里的主角，帮模型守住它，如"红色小飞机"</span></label>
+      <input type="text" id="i_anchor" placeholder="例：红色小飞机">
+      <label>动作过程 <span class="hint">主角接下来做什么，写清速度和幅度</span></label>
+      <textarea id="i_action" placeholder="例：缓缓向前飞去，机翼微微倾斜，逐渐加速"></textarea>
+      <label>背景运动</label>
+      <div class="chips" data-group="bgmove2"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="camTitle">③ 镜头运动（选一个）</h2>
+    <div class="chips" data-group="camera"></div>
+    <label>风格（可选，最多 2 个）</label>
+    <div class="chips" data-group="style"></div>
+  </div>
+
+  <div class="card">
+    <h2>🧍 姿势库（点一下插入到"动作"框 · 通用姿势 95 条）</h2>
+    <div class="chips" id="poseCats"></div>
+    <div class="chips" id="poseList" style="margin-top:10px"></div>
+    <div class="meta">来源：GitHub 开源项目 ai-pose-gallery-zh 的通用姿势部分（上半身单人 + 全身标准系）。</div>
+  </div>
+
+  <div class="card">
+    <h2>✅ 生成的提示词（正面）</h2>
+    <div id="out"></div>
+    <div class="meta" id="outMeta"></div>
+    <div class="row">
+      <button class="primary" onclick="copyOut()">📋 复制正面提示词</button>
+      <button onclick="saveHist()">⭐ 存入历史</button>
+      <button onclick="clearAll()">清空重填</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🚫 负面提示词（通用版，可改）</h2>
+    <textarea id="neg">色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走</textarea>
+    <div class="row"><button onclick="copyNeg()">📋 复制负面提示词</button></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 示例（点一下填入）</h2>
+    <div id="examples"></div>
+  </div>
+
+  <div class="card">
+    <h2>🕘 历史记录（存在本机浏览器里）</h2>
+    <div id="hist"><div class="meta">还没有保存过。</div></div>
+  </div>
+
+  <div class="card tips">
+    <b>官方公式（阿里 Wan 团队）：</b>文生 = 主体 + 场景 + 运动 + 美学控制；图生 = 运动 + 镜头运动。<br>
+    <b>长度：</b>全文 60–200 字最佳，太短没细节、太长模型抓不住重点。<br>
+    <b>一条片子只写一个连续镜头、一个主要动作</b>，写分镜和复杂剧情必翻车。<br>
+    <b>Wan 没有声音</b>，别写台词、音乐、对白。<br>
+    <b>图生防飘：</b>动作幅度别太大，帧数先短；主体锚点写上主角名字即可，不用复述整个画面。
+  </div>
+</div>
+
+<script>
+const TERMS = {
+  "景别": ["特写", "近景", "中近景", "中景", "全景", "远景", "航拍俯瞰"],
+  "光线": ["侧光", "逆光", "顶光", "柔光", "硬光", "边缘光", "霓虹光", "火光", "月光"],
+  "时间 / 色调 / 构图": ["黎明", "白天", "黄昏", "夜晚", "暖色调", "冷色调", "青橙色调", "中心构图", "三分法构图", "左侧重构图", "低角度拍摄", "俯视角度"]
+};
+const BGMOVE = ["云层缓缓飘移", "树叶被微风吹动", "水面泛起涟漪", "远处人群缓缓走动", "烟雾袅袅升腾", "雨丝斜斜飘落", "发丝随风轻扬", "尘埃在光束中漂浮"];
+const CAMERA = ["固定机位", "镜头缓慢推近", "镜头缓缓拉远", "镜头平稳跟随主体", "镜头环绕主体旋转", "镜头向左摇", "镜头向右摇", "镜头向上摇", "镜头向下摇", "航拍缓缓拉远", "手持镜头轻微晃动跟拍", "镜头快速变焦推近"];
+const STYLE = ["电影感", "纪录片风格", "复古胶片质感", "浅景深", "画面细腻真实", "动画风格", "广告质感", "慢动作"];
+
+let mode = "t2v";
+const sel = { term: new Set(), bgmove: new Set(), camera: new Set(), style: new Set() };
+
+function buildChips(container, items, group, single) {
+  items.forEach(t => {
+    const c = document.createElement("span");
+    c.className = "chip"; c.textContent = t;
+    c.onclick = () => {
+      if (single) { sel[group].clear(); container.querySelectorAll(".chip").forEach(x => x.classList.remove("on")); }
+      if (sel[group].has(t)) { sel[group].delete(t); c.classList.remove("on"); }
+      else { sel[group].add(t); c.classList.add("on"); }
+      render();
+    };
+    container.appendChild(c);
+  });
+}
+document.querySelectorAll('[data-group="term"]').forEach((el, i) => {
+  buildChips(el, TERMS[Object.keys(TERMS)[i]], "term", false);
+});
+buildChips(document.querySelector('[data-group="bgmove"]'), BGMOVE, "bgmove", false);
+buildChips(document.querySelector('[data-group="bgmove2"]'), BGMOVE, "bgmove", false);
+buildChips(document.querySelector('[data-group="camera"]'), CAMERA, "camera", true);
+buildChips(document.querySelector('[data-group="style"]'), STYLE, "style", false);
+
+["t_subject", "t_scene", "t_action", "i_anchor", "i_action"].forEach(id => {
+  document.getElementById(id).addEventListener("input", render);
+});
+
+function setMode(m) {
+  mode = m;
+  document.getElementById("tabT2V").classList.toggle("active", m === "t2v");
+  document.getElementById("tabI2V").classList.toggle("active", m === "i2v");
+  document.getElementById("paneT2V").classList.toggle("hidden", m !== "t2v");
+  document.getElementById("paneI2V").classList.toggle("hidden", m !== "i2v");
+  render();
+}
+
+function assemble() {
+  const parts = [];
+  if (mode === "t2v") {
+    const terms = [...sel.term].slice(0, 6);
+    if (terms.length) parts.push(terms.join("，"));
+    const s = document.getElementById("t_subject").value.trim();
+    const sc = document.getElementById("t_scene").value.trim();
+    const a = document.getElementById("t_action").value.trim();
+    let main = "";
+    if (s) main += s;
+    if (sc) main += (main ? "，" : "") + sc;
+    if (main) parts.push(main.replace(/。$/, ""));
+    if (a) parts.push(a.replace(/。$/, ""));
+  } else {
+    const an = document.getElementById("i_anchor").value.trim();
+    const a = document.getElementById("i_action").value.trim();
+    let main = "";
+    if (an && a) main = a.startsWith("，") ? an + a : an + "，" + a;
+    else main = an + a;
+    if (main) parts.push(main.replace(/。$/, ""));
+  }
+  const bg = [...sel.bgmove];
+  if (bg.length) parts.push(bg.join("，"));
+  const cam = [...sel.camera];
+  if (cam.length) parts.push(cam[0]);
+  const sty = [...sel.style].slice(0, 2);
+  if (sty.length) parts.push(sty.join("，"));
+  return parts.filter(Boolean).join("。") + (parts.length ? "。" : "");
+}
+
+function render() {
+  const out = assemble();
+  document.getElementById("out").textContent = out || "（在上面填内容，这里会实时拼好）";
+  const n = out.length;
+  const meta = document.getElementById("outMeta");
+  let cls = "good", tip = "长度合适";
+  if (n === 0) { cls = ""; tip = ""; }
+  else if (n < 60) { cls = "bad"; tip = "偏短，可以再加点细节"; }
+  else if (n > 220) { cls = "bad"; tip = "偏长，模型容易抓不住重点，适当删减"; }
+  meta.innerHTML = "共 <b>" + n + "</b> 字（官方推荐 60–200 字）" + (tip ? ' · <span class="' + cls + '">' + tip + "</span>" : "");
+  const tc = document.getElementById("termCount");
+  if (tc) tc.textContent = sel.term.size > 4 ? "⚠ 已选 " + sel.term.size + " 个，超过 4 个会互相干扰" : "";
+}
+
+function copyText(t, btn) {
+  navigator.clipboard.writeText(t).then(() => {
+    const old = btn.textContent; btn.textContent = "✔ 已复制";
+    setTimeout(() => btn.textContent = old, 1200);
+  });
+}
+function copyOut() { copyText(document.getElementById("out").textContent, event.target); }
+function copyNeg() { copyText(document.getElementById("neg").value, event.target); }
+
+function saveHist() {
+  const t = document.getElementById("out").textContent;
+  if (!t || t.startsWith("（")) return;
+  const h = JSON.parse(localStorage.getItem("wan_hist") || "[]");
+  h.unshift({ t: t, m: mode, d: new Date().toLocaleString() });
+  localStorage.setItem("wan_hist", JSON.stringify(h.slice(0, 30)));
+  showHist();
+}
+function showHist() {
+  const h = JSON.parse(localStorage.getItem("wan_hist") || "[]");
+  const box = document.getElementById("hist");
+  if (!h.length) { box.innerHTML = '<div class="meta">还没有保存过。</div>'; return; }
+  box.innerHTML = "";
+  h.forEach((it, i) => {
+    const d = document.createElement("div"); d.className = "hist-item";
+    d.innerHTML = '<div class="t">[' + (it.m === "t2v" ? "文生" : "图生") + "] " + it.t + '<div class="meta">' + it.d + "</div></div>";
+    const b1 = document.createElement("button"); b1.textContent = "复制";
+    b1.onclick = () => copyText(it.t, b1);
+    const b2 = document.createElement("button"); b2.textContent = "删除";
+    b2.onclick = () => { const hh = JSON.parse(localStorage.getItem("wan_hist") || "[]"); hh.splice(i, 1); localStorage.setItem("wan_hist", JSON.stringify(hh)); showHist(); };
+    d.appendChild(b1); d.appendChild(b2); box.appendChild(d);
+  });
+}
+
+
+const POSES = {"坐姿": ["三角坐・双膝左倾", "单手支撑・双腿斜向前伸", "单膝立起・双手抱头后", "单膝立起・手抚发", "单膝立起・托腮", "双手后撑挺胸", "双手抱头・挺胸后仰", "双肘支撑斜倚坐", "双腿悬空后倚", "双腿斜伸・手扶腰", "后仰坐・单膝立起", "向右倾・肘部支撑", "手抚脚踝", "握脚踝・单膝立起"], "站姿": ["站立・一手抚颈一手扶腿", "站立・分腿双手扶腰", "站立・单手抚后脑", "站立・单腿后抬", "站立・单臂上举顶胯", "站立・双手扶腰", "站立・双手抚后颈", "站立・双手撩发", "站立・双臂上举伸展", "站立・双臂后展挺胸", "站立・发丝飘扬", "站立・回眸顾盼", "站立・对立式平衡・手扶腰", "站立・踮脚双臂V字"], "跪立": ["单膝跪・仰望", "单膝跪・手扶膝", "跪立・一手撩发一手扶腰", "跪立・上体后仰", "跪立・侧倾・手触地", "跪立・双手扶腰后仰", "跪立・双手扶腿", "跪立・双手抱头后", "跪立・双臂上举", "跪立・摆胯・单臂上举"], "侧坐・女孩坐": ["侧坐・单臂上伸", "侧坐・双腿斜向右侧", "侧坐・手扶脸颊", "女孩坐・双手前撑", "女孩坐・双手后撑", "女孩坐・双手扶腿", "女孩坐・双手抱头后", "女孩坐・手抚颈侧"], "趴卧": ["仰卧・单膝立起", "仰卧・双腿竖直向上", "仰卧・双臂过头", "侧卧・单臂过头", "侧卧・托腮", "侧卧・腰线曲线", "俯卧・以臂枕头", "俯卧・抬腿"], "蹲姿": ["蹲姿・单手触地", "蹲姿・回头", "蹲姿・手扶膝", "蹲姿・手抚发", "蹲姿・托腮", "蹲姿・踮脚双手触地"], "前倾": ["前倾・单手扶腰・仰望", "前倾・单腿后抬", "前倾・双臂自然下垂", "前倾・手扶膝", "前倾・手触小腿"], "后仰・挺背": ["后仰・双臂上举挺身", "后仰・站姿挺背", "跪立・双手后撑后仰"], "扭身": ["扭身・坐姿上体扭转", "扭身・站姿展臂", "扭身・跪立回望"], "可爱系": ["下巴下比双V", "从双手指缝间窥视", "兔耳手势", "双手捧脸", "双掌托腮（花苞手势）", "咆哮手势（嗷呜）", "嘘——（食指抵唇）", "头顶双臂比心", "将发丝挽至耳后", "手指取景框", "手指镜头", "打哈欠伸懒腰（单手掩口）", "抱紧自己・害羞姿势", "招财猫猫爪手势", "拜托手势（双手合十）", "握拳贴脸（撒娇）", "敬礼姿势", "歪头＋手遮单眼（眨眼风）", "胸前双手比心", "脸侧手指比心", "萌袖风・双手掩口", "辣妹V（手背朝外比V）", "飞吻", "食指戳脸"]};
+Object.keys(POSES).forEach(k => { POSES[k] = [...new Set(POSES[k].map(s => s.trim()).filter(Boolean))]; });
+let poseCat = Object.keys(POSES)[0];
+function buildPoses() {
+  const cats = document.getElementById("poseCats");
+  cats.innerHTML = "";
+  Object.keys(POSES).forEach(c => {
+    const el = document.createElement("span");
+    el.className = "chip" + (c === poseCat ? " on" : "");
+    el.textContent = c + " (" + POSES[c].length + ")";
+    el.onclick = () => { poseCat = c; buildPoses(); };
+    cats.appendChild(el);
+  });
+  const list = document.getElementById("poseList");
+  list.innerHTML = "";
+  POSES[poseCat].forEach(p => {
+    const el = document.createElement("span");
+    el.className = "chip"; el.textContent = p;
+    el.onclick = () => insertPose(p);
+    list.appendChild(el);
+  });
+}
+function insertPose(name) {
+  const id = mode === "t2v" ? "t_action" : "i_action";
+  const el = document.getElementById(id);
+  let v = el.value.trim();
+  if (v && !/[，。]$/.test(v)) v += "，";
+  el.value = v + name;
+  render();
+}
+
+const EXAMPLES = [
+  { m: "t2v", label: "文生 · 田野女孩（官方示例风格）", f: () => { setMode("t2v"); setText("t_subject", "一个年轻的女孩，头发扎成两条麻花辫，穿着简单的碎花裙"); setText("t_scene", "阳光下的高草田野中，两条毛发蓬松的小毛驴站在她身后好奇地望着镜头"); setText("t_action", "她双腿交叉坐下，双手轻轻抚弄身旁的野花，脸上带着纯真的笑容"); pickChips("term", ["侧光", "中近景", "暖色调", "白天"]); pickChips("camera", ["固定机位"]); } },
+  { m: "t2v", label: "文生 · 雨夜街道", f: () => { setMode("t2v"); clearSel(); setText("t_subject", "一位穿红色风衣的年轻女子，撑着透明雨伞"); setText("t_scene", "夜晚被雨淋湿的城市街道，霓虹灯招牌倒映在积水路面上"); setText("t_action", "她沿着街道缓步向前走，雨伞微微转动，脚步溅起细小水花"); pickChips("term", ["霓虹光", "夜晚", "冷色调"]); pickChips("bgmove", ["雨丝斜斜飘落"]); pickChips("camera", ["镜头平稳跟随主体"]); pickChips("style", ["电影感", "浅景深"]); } },
+  { m: "t2v", label: "文生 · 橘猫巷口", f: () => { setMode("t2v"); clearSel(); setText("t_subject", "一只胖乎乎的橘猫"); setText("t_scene", "老城区的青石板巷口，墙边堆着旧纸箱"); setText("t_action", "它蹲坐着，尾巴尖轻轻摆动，忽然抬起头看向镜头，耳朵抖了抖"); pickChips("term", ["黄昏", "暖色调", "近景"]); pickChips("camera", ["镜头缓慢推近"]); pickChips("style", ["画面细腻真实"]); } },
+  { m: "i2v", label: "图生 · 红飞机（配套测试图）", f: () => { setMode("i2v"); clearSel(); setText("i_anchor", "红色小飞机"); setText("i_action", "在绿色山丘上空缓缓向前飞去，机翼微微倾斜，逐渐远去"); pickChips("bgmove", ["云层缓缓飘移"]); pickChips("camera", ["镜头平稳跟随主体"]); } },
+  { m: "i2v", label: "图生 · 人物回头", f: () => { setMode("i2v"); clearSel(); setText("i_anchor", "画面中的女孩"); setText("i_action", "缓缓转过头看向镜头，露出微笑，发丝被风轻轻吹起"); pickChips("bgmove", ["发丝随风轻扬"]); pickChips("camera", ["镜头缓慢推近"]); } }
+];
+function setText(id, v) { document.getElementById(id).value = v; }
+function clearSel() { ["term", "bgmove", "camera", "style"].forEach(g => sel[g].clear()); document.querySelectorAll(".chip.on").forEach(c => c.classList.remove("on")); }
+function pickChips(group, items) {
+  const chips = document.querySelectorAll('[data-group="' + group + '"] .chip, [data-group="' + (group === "bgmove" ? "bgmove2" : group) + '"] .chip');
+  items.forEach(t => {
+    for (const c of chips) { if (c.textContent === t && !sel[group].has(t)) { c.click(); break; } }
+  });
+}
+const exBox = document.getElementById("examples");
+EXAMPLES.forEach(e => {
+  const d = document.createElement("div"); d.className = "ex"; d.textContent = "▸ " + e.label;
+  d.onclick = () => { e.f(); render(); };
+  exBox.appendChild(d);
+});
+function clearAll() {
+  clearSel();
+  ["t_subject", "t_scene", "t_action", "i_anchor", "i_action"].forEach(id => setText(id, ""));
+  render();
+}
+render(); showHist(); buildPoses();
+</script>
+</body>
+</html>
