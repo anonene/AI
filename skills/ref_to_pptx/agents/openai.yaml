@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ref to PPTX"
+  short_description: "Match a slide reference, adapt its layouts, and verify the export"
+  default_prompt: "Use $ref-to-pptx to make an editable presentation in the style of this reference, adapting the layouts to my content and checking the actual PPTX."
