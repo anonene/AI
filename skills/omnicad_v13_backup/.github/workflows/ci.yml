@@ -1,0 +1,66 @@
+name: Offline CAD core tests
+on:
+  push:
+    paths-ignore:
+      - 'README.md'
+      - 'README_EN.md'
+      - 'assets/**'
+  pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'README_EN.md'
+      - 'assets/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.11', '3.12', '3.13', '3.14']
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install Poppler on Ubuntu
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils fonts-dejavu-core
+      - name: Build, verify and install wheel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip wheel --no-deps --wheel-dir dist .
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          python scripts/verify_wheel_source.py "${wheels[0]}"
+          python -m pip install "./${wheels[0]}[intake]"
+          python -m pip check
+      - name: Run regression tests
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/omnicad-unittest.log"
+          if python -m unittest discover -s tests -v > "$log" 2>&1; then
+            cat "$log"
+          else
+            cat "$log"
+            detail="$(awk '/^(FAIL|ERROR): / { show=1 } show { print; if (++lines==25) exit }' "$log")"
+            if [ -z "$detail" ]; then
+              detail="$(tail -c 3500 "$log")"
+            fi
+            detail="${detail//%/%25}"
+            detail="${detail//$'\r'/%0D}"
+            detail="${detail//$'\n'/%0A}"
+            echo "::error title=Python regression failure::$detail"
+            exit 1
+          fi
+      - name: Exercise pure Python DXF geometry
+        if: runner.os == 'Linux' && matrix.python == '3.12'
+        env:
+          EZDXF_DISABLE_C_EXT: '1'
+        run: python -m unittest discover -s tests -p 'test_v13*.py' -v
+      - run: python -m compileall -q src prototypes
+      - run: python -m omnicad --help

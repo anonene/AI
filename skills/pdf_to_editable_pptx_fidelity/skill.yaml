@@ -1,0 +1,28 @@
+name: pdf_to_editable_pptx_fidelity
+title: PDF to Editable PPTX Fidelity
+description: Convert a PDF or reference deck into editable PowerPoint slides while preserving source fonts, shapes, effects, and layout through sample approval and rendered comparison.
+category: Work and knowledge
+include_in_prompt: false
+skill_improvement:
+  managed: true
+  status: active
+  evidence_handles:
+  - message:44cfddee-1181-4344-a3b2-5387e01f509e
+  - message:e4bd0417-47ff-4550-a6ff-33737a9b7dfe
+  - message:84fef959-d95b-40ce-99f8-7aa78c9de8e4
+  - message:3c87dae8-9e91-47f7-a291-21a0dbcc4581
+  - message:8784ab7e-f7f9-4ed9-9d56-0b70c84b659f
+  - message:2bc8c472-5ea7-4165-9f81-7216d83807e1
+  - message:9b86d871-5302-4d43-93c7-bd9e77e0041e
+  - message:5b8752f6-eedb-4e71-9251-cf0412005b60
+  - message:2b111bf7-e6b4-4256-abcd-a48c8bcd81bd
+  - message:2111f82d-6eee-405b-9d82-44abdd597910
+  measurement:
+    proxy_metric_id: objective_success_rate
+    success_criterion: During the window, at least 80 percent of PDF or reference deck to editable PPTX deliveries are accepted without a user correction about font appearance, unwanted or missing effects, or invented shapes, and no sampled conversion needs more than one correction round after sample approval. If no relevant conversion occurs, the result remains insufficient rather than successful.
+    window_days: 30
+  needs_review: false
+  rationale: The conversion repeatedly required user supplied visual QA. The user reported completely different fonts and unexplained shadows, imposed a two page sample gate, then still identified a missing white outline, mismatched ellipse regions, and invented trapezoid fragments before narrowing delivery to single page files. Existing pptx guidance covers general creation and visual QA, ppt_design covers deck planning, and slide_overflow_check covers overflow, but none provides a source element ledger, representative sample gate, same size source and output render comparison, effect defaults, or object inventory reconciliation for PDF to editable PPTX fidelity. This narrow skill adds that missing mechanism without replacing the existing PPT workflow.
+  review_after: 2027-01-07T04:42:29.171244+00:00
+  reviewed_at: 2026-12-08T04:42:29.171244+00:00
+  run_id: sirun_8f979bd9cdbc4caea3bf5ee1c271d559

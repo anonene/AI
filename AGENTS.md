@@ -6,7 +6,7 @@ This repo is a skill collection for AI agents. To use a skill: read `skills/<nam
 
 - Some skills were written for the repo owner's Muse environment. Tool names such as `browser.browse`, `browser.search`, `cron.add`, `tracking.*` and paths such as `~/workspace/tools/...`, `~/workspace/custom-skills/...` or `C:\Users\...` are owner-specific. Map them to your own agent's equivalent tools and workspace; never assume those paths, accounts, keys or installed binaries exist on your machine.
 - Owner-specific standing rules inside a skill (model-switch authorization, notification cadence, device routes) apply to the owner only. Follow your own user's instructions instead.
-- `connectors/` holds two connector docs/helpers (`custom.x_thread`, `custom.siliconflow`). Read the relevant `CONNECTOR.md` before use; credentials are never in this repo and must come from your own user's secure setup.
+- `connectors/` holds three connector docs/helpers (`custom.x_thread`, `custom.siliconflow`, `custom.pinky`). Read the relevant `CONNECTOR.md` before use; credentials are never in this repo and must come from your own user's secure setup.
 - `scripts/` is an archive of owner-machine scripts (voice cloning, startup toggles, installers). It is reference material, not a skill library: do not run anything there on a new machine without reading it fully and getting your user's explicit approval for that script.
 - Before installing anything a skill names, verify the upstream repo, license and current version, then smoke-test and report the result honestly.
 
@@ -50,7 +50,9 @@ This repo is a skill collection for AI agents. To use a skill: read `skills/<nam
 - `skills/marp/` — Author Marp/Marpit presentation decks (Markdown-driven slides), convert existing Obsidian notes into decks, export to PDF/PPTX/HTML/PNG via marp-cli, and create
 - `skills/netease_playlist_export/` — Turn a NetEase Cloud Music playlist link, page or screenshots into a clean ordered song list for rebuilding elsewhere.
 - `skills/omnicad/` — Generate, revise and verify editable 2D CAD engineering drawings from reviewed dimensions. Use for DXF drafting, architectural and civil 2D geometry, mechanical
+- `skills/omnicad_v13_backup/` — OmniCAD V1.3.0 backup: generate, revise and verify editable 2D CAD engineering drawings from reviewed dimensions (DXF drafting, dimension/layer checks).
 - `skills/paper_format_agent/` — Use this skill when a user needs to inspect, score, repair, or regression-test academic paper formatting in DOCX files, especially thesis, journal, or conferenc
+- `skills/pdf_to_editable_pptx_fidelity/` — Convert PDF pages to editable PPTX with a per-element fidelity ledger (native text/shapes vs cropped images vs background).
 - `skills/parcel_anomaly_watch/` — Watch parcels by tracking number and report only stuck, failed or returned shipments; stay silent on normal movement.
 - `skills/ppt_design/` — "Use this skill when planning, structuring, or reviewing any slide deck or presentation — before and after building .pptx files. Covers turning raw material int
 - `skills/pptx/` — "Use this skill any time a .pptx or .potx file is involved in any way — as input, output, or both. This includes: creating slide decks, pitch decks, or presenta

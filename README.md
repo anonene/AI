@@ -8,8 +8,8 @@
 
 | 目录 | 内容 | 数量 |
 | --- | --- | --- |
-| `skills/` | 适配自 GitHub 各项目的技能 | 36 个 |
-| `connectors/` | 本地连接器（X 帖子读取、硅基流动 API） | 2 个 |
+| `skills/` | 适配自 GitHub 各项目的技能 | 44 个 |
+| `connectors/` | 本地连接器（X 帖子读取、硅基流动 API、Pinky 平板控制） | 3 个 |
 | `scripts/` | 自己折腾时写的实用脚本 | 若干 |
 
 ## skills/ — 技能清单
@@ -66,6 +66,7 @@
 
 - `custom.x_thread` — 读取 X 帖子、话题串与长文的本地连接器（源：nyanshiba/muse-tan）。
 - `custom.siliconflow` — 硅基流动 API 连接器（调用 DeepSeek 等模型）；密钥存放在安全保管中，本仓库不含任何密钥。
+- `custom.pinky` — Pinky 平板控制连接器（经笔记本桥接）；仓库副本已脱敏内网地址与用户名，密钥不在仓库内。
 
 ## scripts/
 
@@ -75,6 +76,7 @@
 - `gemini-api-cli/` — gemini-api CLI 的说明与校验文件（二进制本体不在此镜像，见下）。
 - `web-ppt-toolkit/` — 网页/PPT 工具链的包清单与安装校验脚本（node_modules 不收录）。
 - `render_test.py` — CAD 渲染管线（OCP + Blender）的连通性测试脚本。
+- `workspace/`、`tools/` — 2026-12-09 存档补录的工作区与工具目录自写脚本（已排除含个人信息的项目脚本、构建产物与第三方克隆仓库）。
 
 ## 没有收进来的（附原因与出处）
 
